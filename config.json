@@ -1,0 +1,7 @@
+{
+  "provider": "opencode-go",
+  "textModel": "glm-5.3",
+  "visionModel": "kimi-k2.6",
+  "maxAutoRefineRounds": 3,
+  "strictProvenance": false
+}

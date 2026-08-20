@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>overflow fixture</title>
+<style>
+@page { size: A4; margin: 0 }
+body { margin: 0; width: 210mm; font-family: Arial, sans-serif }
+.wide { width: 300mm; background: #fdd }
+.clipped { width: 100mm; overflow: hidden; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wide">this element is wider than the page and causes horizontal overflow</div>
+<div class="clipped">this text is very long and will be clipped by overflow hidden because it cannot wrap at all whatsoever</div>
+</body>
+</html>

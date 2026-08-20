@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "protocol": "see docs/models.md — append/update only, never delete; failures are kept as future-retest candidates",
+  "entries": [
+    {
+      "model": "deepseek-v4-flash",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected (upstream invalid_request_error on image content, frank/DeepSeek) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected (upstream invalid_request_error on image content) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "glm-5",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected (upstream invalid_request_error; image content part rejected) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "glm-5.1",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected (upstream invalid_request_error; image content part rejected) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "glm-5.2",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected (upstream invalid_request_error; image content part rejected) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "glm-5.3",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected ([1210] messages.content.type is invalid, allowed values: ['text']) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "notes": "default text model for agent_design",
+      "history": []
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-responses",
+      "vision": "supported",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "pass"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: pass (correct layout reading)",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "grok-4.5",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-responses",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "endpoint-issue",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected via responses API ([400] invalid request with image input); chat endpoint answered \"Endpoint is unavailable\" | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "hy3",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "silent-failure",
+      "privacy": "zero-retention",
+      "evidence": "tier1: silent-failure (answered \"None\" on solid red image) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "hy3-preview",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "endpoint-issue",
+      "privacy": "unknown",
+      "evidence": "tier1: rejected (upstream: Model is unavailable) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "kimi-k2.5",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "vision-basic",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "untested"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "kimi-k2.6",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "supported",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "pass"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: pass (correct layout reading)",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "notes": "default vision model for agent_design",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": "default vision model for agent_design"
+        }
+      ]
+    },
+    {
+      "model": "kimi-k2.7-code",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "vision-basic",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "untested"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red.\") | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "kimi-k3",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "supported",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "pass"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: pass (correct layout reading)",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "mimo-v2-omni",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "deprecated",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "deprecated",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected ([404] This model has been deprecated) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "mimo-v2-pro",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "deprecated",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "deprecated",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected ([404] This model has been deprecated) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "mimo-v2.5",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "supported",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "pass"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: pass (correct layout reading)",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "notes": "intermittent 500 observed once during probing; retry recommended",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": "intermittent 500 observed once during probing; retry recommended"
+        }
+      ]
+    },
+    {
+      "model": "mimo-v2.5-pro",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected ([404] No endpoints found that support image input) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "minimax-m2.5",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "silent-failure",
+      "privacy": "zero-retention",
+      "evidence": "tier1: silent-failure (replied \"Could you provide the image?\" — image not received) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "minimax-m2.7",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "silent-failure",
+      "privacy": "zero-retention",
+      "evidence": "tier1: silent-failure (replied \"Please provide the image so I can identify its color.\" — image not received) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "minimax-m3",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "silent-failure",
+      "privacy": "zero-retention",
+      "evidence": "tier1: silent-failure (answered \"Black\" on solid red image, twice) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "muse-spark-1.2-contributor",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "openai-responses",
+      "vision": "blocked",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "data-policy-opt-in-required",
+      "privacy": "data-collected",
+      "evidence": "tier1: rejected (DataPolicyError: model collects data used to improve its quality and requires explicit opt-in) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "qwen3.5-plus",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "vision-basic",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "untested"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "qwen3.6-plus",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "vision-basic",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "untested"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "qwen3.7-max",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "zero-retention",
+      "evidence": "tier1: rejected ({\"model\":\"qwen3.7-max\"}) | tier2: rejected ({\"model\":\"qwen3.7-max\"})",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "history": [
+        {
+          "status": "untested",
+          "testedAt": "2026-08-20",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "qwen3.7-plus",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "supported",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "pass"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: pass (correct layout reading)",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "qwen3.8-max",
+      "provider": "opencode-go",
+      "endpoint": "https://opencode.ai/zen/go/v1",
+      "wireFormat": "anthropic-messages",
+      "vision": "supported",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "pass"
+      },
+      "failReason": null,
+      "privacy": "zero-retention",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: pass (correct layout reading)",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "big-pickle",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-chat",
+      "vision": "flaky",
+      "visionDetail": {
+        "tier1": "untested",
+        "tier2": "untested"
+      },
+      "failReason": "endpoint-issue",
+      "privacy": "data-collected",
+      "evidence": "tier1: error (retries exhausted: Error from provider (Console): Rate limit exceeded. Please try again later. (last status 429)) | tier2: error (retries exhausted: Error from provider (Console): Rate limit exceeded. Please try again later. (last status 429))",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "notes": "free stealth model; during free period collected data may be used to improve the model — avoid sending personal data (CVs)",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": "free stealth model; during free period collected data may be used to improve the model — avoid sending personal data (CVs)"
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash-free",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "unknown",
+      "evidence": "tier1: rejected ([400] Model only supports text input) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "hy3-free",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-chat",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "silent-failure",
+      "privacy": "data-collected",
+      "evidence": "tier1: silent-failure (answered \"Unknown\" on solid red image) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "laguna-s-2.1-free",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "unknown",
+      "evidence": "tier1: rejected ([404] No endpoints found that support image input) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    },
+    {
+      "model": "mimo-v2.5-free",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-chat",
+      "vision": "flaky",
+      "visionDetail": {
+        "tier1": "untested",
+        "tier2": "untested"
+      },
+      "failReason": "endpoint-issue",
+      "privacy": "data-collected",
+      "evidence": "tier1: error (retries exhausted: Error from provider (Console): Rate limit exceeded. Please try again later. (last status 429)) | tier2: error (retries exhausted: Error from provider (Console): Rate limit exceeded. Please try again later. (last status 429))",
+      "testedAt": "2026-08-20",
+      "testedBy": "probe.mjs v1",
+      "notes": "free period: collected data may be used to improve the model — avoid sending personal data (CVs)",
+      "history": [
+        {
+          "status": "vision-basic",
+          "testedAt": "2026-08-20",
+          "note": "free period: collected data may be used to improve the model — avoid sending personal data (CVs)"
+        }
+      ]
+    },
+    {
+      "model": "muse-spark-1.2-contributor-free",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-responses",
+      "vision": "vision-basic",
+      "visionDetail": {
+        "tier1": "pass",
+        "tier2": "untested"
+      },
+      "failReason": null,
+      "privacy": "data-collected",
+      "evidence": "tier1: pass (answered \"Red\") | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "notes": "prompts/completions are used to train future Meta models — do NOT use for CV screenshots",
+      "history": []
+    },
+    {
+      "model": "nemotron-3-ultra-free",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-chat",
+      "vision": "broken",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "silent-failure",
+      "privacy": "trial-logged",
+      "evidence": "tier1: silent-failure (answered \"Unknown\" on solid red image) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "notes": "NVIDIA trial endpoint: use logged for security/product improvement; do not submit personal data",
+      "history": []
+    },
+    {
+      "model": "nemotron-3.5-lightning-free",
+      "provider": "opencode-zen",
+      "endpoint": "https://opencode.ai/zen/v1",
+      "wireFormat": "openai-chat",
+      "vision": "unsupported",
+      "visionDetail": {
+        "tier1": "fail",
+        "tier2": "untested"
+      },
+      "failReason": "rejected-by-provider",
+      "privacy": "trial-logged",
+      "evidence": "tier1: rejected ([404] No endpoints found that support image input) | tier2: untested",
+      "testedAt": "2026-08-20",
+      "testedBy": "manual curl probe",
+      "history": []
+    }
+  ]
+}
