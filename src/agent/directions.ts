@@ -77,10 +77,35 @@ export const PORTFOLIO_BRIEFS: DirectionBrief[] = [
   },
 ];
 
+export const CV_AUTOBIOGRAPHY_BRIEFS: DirectionBrief[] = [
+  {
+    id: 'd1',
+    name: 'Dual-Page Executive',
+    traits: { layout: '2-page package (p1: structured single-column CV, p2: thematic card autobiography)', density: 'medium-high', typography: 'refined tech sans-serif, clean borders', style: 'executive, comprehensive' },
+    brief:
+      'A comprehensive 2-page package: Page 1 is a clean, single-column quantifiable CV with clear hierarchy (summary, core skills matrix, STAR work experience, education, certs). Page 2 is a structured professional autobiography divided into themed cards with tags (background, core technical deep dive, data/systems, problem-solving methodology, and career vision). Exactly 2 A4 pages with page-break-after on page 1.',
+  },
+  {
+    id: 'd2',
+    name: 'Modern Full-Stack Story',
+    traits: { layout: '2-page package (p1: 2-column sidebar CV, p2: narrative callout autobiography)', density: 'medium', typography: 'humanist sans-serif with subtle accent badges', style: 'contemporary, storytelling' },
+    brief:
+      'A modern 2-page narrative package: Page 1 features a modern two-column CV with a tinted left sidebar for skills and meta, and a main column for accomplishments. Page 2 provides an engaging, deep narrative autobiography with highlighted pull-quotes, engineering philosophy boxes, and future impact focus. Exactly 2 A4 pages.',
+  },
+  {
+    id: 'd3',
+    name: 'Editorial Engineering Journey',
+    traits: { layout: '2-page package (p1: editorial CV, p2: chronological journey & technical statement)', density: 'medium', typography: 'editorial typography with generous margins', style: 'authoritative, journey-driven' },
+    brief:
+      'An editorial 2-page deep-dive: Page 1 presents a bold, confident typography-led resume. Page 2 presents an in-depth technical journey tracing major engineering milestones, architecture decisions, and troubleshooting philosophies. Exactly 2 A4 pages.',
+  },
+];
+
 export const DIRECTION_BRIEFS: DirectionBrief[] = CV_BRIEFS;
 
 export function getDirectionBriefs(artifactType: string): DirectionBrief[] {
   const norm = artifactType.toLowerCase().replace(/[_\s]+/g, '-');
+  if (norm.includes('autobiography') || norm.includes('bio') || norm.includes('cv-auto')) return CV_AUTOBIOGRAPHY_BRIEFS;
   if (norm.includes('cover') || norm.includes('letter')) return COVER_LETTER_BRIEFS;
   if (norm.includes('portfolio') || norm.includes('project') || norm.includes('one-pager')) return PORTFOLIO_BRIEFS;
   return CV_BRIEFS;

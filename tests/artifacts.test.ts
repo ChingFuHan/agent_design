@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { getDirectionBriefs, CV_BRIEFS, COVER_LETTER_BRIEFS, PORTFOLIO_BRIEFS } from '../src/agent/directions.js';
+import { getDirectionBriefs, CV_BRIEFS, COVER_LETTER_BRIEFS, PORTFOLIO_BRIEFS, CV_AUTOBIOGRAPHY_BRIEFS } from '../src/agent/directions.js';
 import { createProject, undoIteration, exportContentJson, saveProject } from '../src/state/project.js';
 import { Agent } from '../src/agent/loop.js';
 import { Renderer } from '../src/render/renderer.js';
@@ -12,6 +12,8 @@ describe('multi-artifact support and direction briefs', () => {
   it('returns appropriate direction briefs per artifact type', () => {
     expect(getDirectionBriefs('cv')).toEqual(CV_BRIEFS);
     expect(getDirectionBriefs('resume')).toEqual(CV_BRIEFS);
+    expect(getDirectionBriefs('cv-autobiography')).toEqual(CV_AUTOBIOGRAPHY_BRIEFS);
+    expect(getDirectionBriefs('autobiography')).toEqual(CV_AUTOBIOGRAPHY_BRIEFS);
     expect(getDirectionBriefs('cover-letter')).toEqual(COVER_LETTER_BRIEFS);
     expect(getDirectionBriefs('cover_letter')).toEqual(COVER_LETTER_BRIEFS);
     expect(getDirectionBriefs('portfolio')).toEqual(PORTFOLIO_BRIEFS);

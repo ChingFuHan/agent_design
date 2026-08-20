@@ -1,5 +1,6 @@
 node_modules/
 runtime/
+exports/
 dist/
 *.log
 .DS_Store

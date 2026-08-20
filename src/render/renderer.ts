@@ -25,36 +25,36 @@ export interface RenderOptions {
 const A4_WIDTH_PX = 794;
 const A4_HEIGHT_PX = 1123;
 
-const PAGE_CHECKS = () => {
-  const issues: { kind: string; severity: string; detail: string }[] = [];
-  const doc = document.scrollingElement as HTMLElement;
+const PAGE_CHECKS_SCRIPT = `(() => {
+  const issues = [];
+  const doc = document.scrollingElement;
 
   if (doc.scrollWidth > doc.clientWidth + 1) {
     issues.push({
       kind: 'horizontal-overflow',
       severity: 'high',
-      detail: `page is ${doc.scrollWidth}px wide but viewport is ${doc.clientWidth}px`,
+      detail: 'page is ' + doc.scrollWidth + 'px wide but viewport is ' + doc.clientWidth + 'px',
     });
   }
 
   let clipped = 0;
   const els = document.querySelectorAll('body *');
   for (let i = 0; i < els.length; i++) {
-    const el = els[i] as HTMLElement;
+    const el = els[i];
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2 && cs.overflowX !== 'visible') clipped++;
     else if (cs.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 2) clipped++;
   }
   if (clipped > 0) {
-    issues.push({ kind: 'clipped-text', severity: 'medium', detail: `${clipped} element(s) clip or ellipsize their content` });
+    issues.push({ kind: 'clipped-text', severity: 'medium', detail: clipped + ' element(s) clip or ellipsize their content' });
   }
 
   const headings = document.querySelectorAll('h1, h2, h3, h4');
   let orphanHeadings = 0;
-  const sampleOrphans: string[] = [];
+  const sampleOrphans = [];
   for (let i = 0; i < headings.length; i++) {
-    const h = headings[i] as HTMLElement;
+    const h = headings[i];
     const cs = getComputedStyle(h);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     const rect = h.getBoundingClientRect();
@@ -72,34 +72,34 @@ const PAGE_CHECKS = () => {
     issues.push({
       kind: 'orphan-heading',
       severity: 'medium',
-      detail: `${orphanHeadings} heading(s) placed at bottom of page before break (e.g. "${sampleOrphans[0]}")`,
+      detail: orphanHeadings + ' heading(s) placed at bottom of page before break (e.g. "' + sampleOrphans[0] + '")',
     });
   }
 
-  function parseRgb(colorStr: string): { r: number; g: number; b: number; a: number } | null {
-    const m = colorStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+  const parseRgb = (colorStr) => {
+    const m = colorStr.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/);
     if (m) {
       return { r: parseInt(m[1]), g: parseInt(m[2]), b: parseInt(m[3]), a: m[4] !== undefined ? parseFloat(m[4]) : 1 };
     }
     return null;
-  }
+  };
 
-  function lum(r: number, g: number, b: number): number {
+  const lum = (r, g, b) => {
     const a = [r, g, b].map((v) => {
       const c = v / 255;
       return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     });
     return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
-  }
+  };
 
-  function contrast(rgb1: { r: number; g: number; b: number }, rgb2: { r: number; g: number; b: number }): number {
+  const contrast = (rgb1, rgb2) => {
     const l1 = lum(rgb1.r, rgb1.g, rgb1.b);
     const l2 = lum(rgb2.r, rgb2.g, rgb2.b);
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-  }
+  };
 
-  function getEffectiveBg(el: HTMLElement): { r: number; g: number; b: number; a: number } {
-    let cur: HTMLElement | null = el;
+  const getEffectiveBg = (el) => {
+    let cur = el;
     while (cur && cur !== document.documentElement) {
       const cs = getComputedStyle(cur);
       const bg = parseRgb(cs.backgroundColor);
@@ -107,12 +107,12 @@ const PAGE_CHECKS = () => {
       cur = cur.parentElement;
     }
     return { r: 255, g: 255, b: 255, a: 1 };
-  }
+  };
 
   let lowContrastCount = 0;
   let sampleLowContrast = '';
   for (let i = 0; i < els.length; i++) {
-    const el = els[i] as HTMLElement;
+    const el = els[i];
     if (!el.textContent?.trim() || el.children.length > 0) continue;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
@@ -125,25 +125,25 @@ const PAGE_CHECKS = () => {
     const threshold = (fontSizePx >= 24 || (fontSizePx >= 18.5 && isBold)) ? 3.0 : 4.5;
     if (ratio < threshold && ratio > 1.01) {
       lowContrastCount++;
-      if (!sampleLowContrast) sampleLowContrast = `"${el.textContent.trim().slice(0, 20)}" (${ratio.toFixed(1)}:1 < ${threshold}:1)`;
+      if (!sampleLowContrast) sampleLowContrast = '"' + el.textContent.trim().slice(0, 20) + '" (' + ratio.toFixed(1) + ':1 < ' + threshold + ':1)';
     }
   }
   if (lowContrastCount > 0) {
     issues.push({
       kind: 'low-contrast',
       severity: 'medium',
-      detail: `${lowContrastCount} text element(s) have low contrast against background: ${sampleLowContrast}`,
+      detail: lowContrastCount + ' text element(s) have low contrast against background: ' + sampleLowContrast,
     });
   }
 
   const h = doc.scrollHeight;
   const pages = Math.max(1, Math.ceil(h / 1123));
   if (pages > 2) {
-    issues.push({ kind: 'page-count', severity: 'low', detail: `${pages} A4 pages (artifact should ideally be 1-2)` });
+    issues.push({ kind: 'page-count', severity: 'low', detail: pages + ' A4 pages (artifact should ideally be 1-2)' });
   }
 
   return { issues, height: h, pages };
-};
+})()`;
 
 export class Renderer {
   private browser?: Browser;
@@ -170,7 +170,7 @@ export class Renderer {
       await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle' });
       await page.evaluate(() => (document as any).fonts?.ready);
       await page.waitForTimeout(150);
-      const checks = await page.evaluate(PAGE_CHECKS);
+      const checks = await page.evaluate(PAGE_CHECKS_SCRIPT) as { issues: RenderIssue[]; height: number; pages: number };
       mkdirSync(path.dirname(screenshotPath), { recursive: true });
 
       if (opts.overlayBoundaries && checks.pages > 1) {

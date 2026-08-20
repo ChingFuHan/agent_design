@@ -81,12 +81,12 @@ REPL 內 slash commands：
 DISCOVER → INTERVIEW → STRUCTURE → CREATE → RENDER → REVIEW → REFINE → DELIVER
 ```
 
-- **Adaptive interview**：每輪只問一個最有價值的問題，依已知資訊動態選擇；不一次丟大量固定問題。
-- **Multi-Artifact Support**：原生支援 `cv`（履歷）、`cover-letter`（求職信）、`portfolio`（作品集 One-Pager），並依據 artifact 類型與職位動態產出最適配的 3 種排版 Brief。
+- **Adaptive interview & Depth Calibration**：每輪只問一個最有價值的問題，依已知資訊動態選擇；主動校準關鍵工具與專案的真實掌握度與參與角色（如主導/核心開發/協同/使用），落實反灌水（Anti-Overclaiming）防線。
+- **Multi-Artifact Support**：原生支援 `cv`（履歷）、`cv-autobiography`（雙頁履歷+專業自傳套件）、`cover-letter`（求職信）、`portfolio`（作品集 One-Pager），並依據 artifact 類型與職位動態產出最適配的 3 種排版 Brief。
 - **Back-edges**：任何階段發現資訊不足可退回 INTERVIEW（state machine 允許任意 → INTERVIEW）。
 - **Design exploration & CSS Tokens**：CREATE 產生 3 個方向，差異在 layout / hierarchy / density / typography / style。全面導入 CSS Variables Token（`--primary-color`、`--font-scale` 等）與 `break-inside: avoid` 防孤行排版規範。
 - **Visual feedback loop & Layout Engine**（核心）：選定方向後自動跑 `render → screenshot → critique → fix → re-render`，最多 `maxAutoRefineRounds`（預設 3）輪；結合 programmatic 檢查（水平 overflow、文字裁切、A4 邊界孤行標題檢測、WCAG AA 色彩對比度檢測）與 vision LLM 視覺審查（多頁畫面自動疊加 A4 邊界輔助線）。
-- **No fabrication & Strict Provenance Gate**：內容必須來自使用者提供的文字；agent 改寫/建議的內容標記 provenance（`user` / `agent-draft` / `agent-polished`）。在寬鬆模式下 `/status` 顯示 draft 數量；在嚴格模式（`--strict` 或 `/strict on`）下，交付前若有未確認草稿將進行防線攔截，要求使用者確認（`/confirm-drafts` 或自然語言回覆「確認草稿」）方能輸出終稿。
+- **No fabrication & Calibrated Verb Gate**：內容必須來自使用者提供的文字；agent 改寫/建議的內容標記 provenance（`user` / `agent-draft` / `agent-polished`），並嚴格依據真實角色分級動詞（`lead` vs `develop` vs `contribute` vs `utilize`），杜絕誇大包裝。在寬鬆模式下 `/status` 顯示 draft 數量；在嚴格模式（`--strict` 或 `/strict on`）下，交付前若有未確認草稿將進行防線攔截，要求使用者確認（`/confirm-drafts` 或自然語言回覆「確認草稿」）方能輸出終稿。
 
 ## Models
 
@@ -142,7 +142,8 @@ npm test             # vitest（含 smoke e2e：fake LLM + 真 Playwright，100%
 
 - [x] M1：模糊需求 → adaptive interview → 3 directions → render → visual critique → auto-refine → PDF
 - [x] Strict provenance gate（agent 草稿需明確確認才進終稿）
+- [x] 技能深度校準與動詞分級防線（Anti-Overclaiming & Depth Calibration）
 - [x] 排版引擎升級（WCAG AA 對比度檢測、A4 孤行標題檢測、視覺輔助分頁線、CSS Variables Token）
-- [x] More artifact types（CV、Cover Letter、Portfolio One-Pager + 動態 Brief）
+- [x] More artifact types（CV、CV+自傳雙頁套件、Cover Letter、Portfolio One-Pager + 動態 Brief）
 - [x] CLI REPL 升級（`/open`, `/history`, `/undo`, `/export json`）
 - [x] Model Registry 健全化（Atomic File Lock 避免並行覆寫）

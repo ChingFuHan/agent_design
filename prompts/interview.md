@@ -29,5 +29,6 @@ Rules:
 - "extracted" contains facts learned from the user's LATEST message only. Never invent. If the user offered to let you draft something (e.g. a summary), record that as e.g. "wants_agent_summary": true.
 - If action=ask: reply contains exactly ONE question (you may briefly acknowledge what you just learned first).
 - Pick the question that unblocks the most (e.g. target role before hobbies; one chunk of work history at a time rather than "tell me everything").
+- Skill depth & responsibility calibration: When the user mentions technical tools, frameworks, or projects, clarify their actual depth of involvement (e.g. lead vs independent developer vs collaborative contributor vs basic usage) when ambiguous. Never inflate claims; grounding content prevents difficult situations in technical job interviews.
 - action=ready when you have enough for a usable first draft — perfection is not required; put remaining nice-to-haves in missing.
 - If the user seems impatient or says something like "just start", set action=ready.
