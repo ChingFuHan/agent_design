@@ -1,7 +1,31 @@
 import * as readline from 'node:readline/promises';
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import type { Agent } from '../agent/loop.js';
 import type { Renderer } from '../render/renderer.js';
 import { listProjects } from '../state/project.js';
+
+export function openFile(targetPath: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (!existsSync(targetPath)) return resolve(false);
+    let cmd: string;
+    let args: string[];
+    if (process.platform === 'win32') {
+      cmd = 'cmd.exe';
+      args = ['/c', 'start', '""', targetPath];
+    } else if (process.platform === 'darwin') {
+      cmd = 'open';
+      args = [targetPath];
+    } else {
+      cmd = 'xdg-open';
+      args = [targetPath];
+    }
+    const child = spawn(cmd, args, { stdio: 'ignore', detached: true });
+    child.on('error', () => resolve(false));
+    child.unref();
+    resolve(true);
+  });
+}
 
 const HELP = `commands:
   /help            show this help
@@ -11,7 +35,10 @@ const HELP = `commands:
   /strict          view or toggle strict provenance mode (/strict on|off)
   /directions      list design directions and file paths
   /render          re-render current design and report issues
-  /export          export PDF/HTML/screenshot now
+  /history         show visual critique and iteration history
+  /undo            revert to the previous iteration round
+  /open            open current PDF/HTML in default system viewer
+  /export [json]   export PDF/HTML/screenshot (or /export json)
   /projects        list saved projects
   /quit            exit
 anything else is sent to the agent as a message.`;
@@ -79,10 +106,30 @@ export async function runRepl(agent: Agent, renderer: Renderer): Promise<void> {
           console.log(`${mark} ${d.id} ${d.name}\n    html: ${d.htmlPath}\n    screenshot: ${d.screenshotPath}`);
         }
         if (!agent.state.designDirections.length) console.log('no directions yet');
+      } else if (cmd === '/history') {
+        console.log(agent.historyReport());
+      } else if (cmd === '/undo') {
+        console.log(await agent.undo());
       } else if (cmd === '/render') {
         console.log(await agent.renderCurrent());
-      } else if (cmd === '/export') {
-        console.log(await agent.exportCurrent());
+      } else if (cmd.startsWith('/open')) {
+        const parts = cmd.split(/\s+/);
+        const targetType = parts[1]?.toLowerCase();
+        const dv = agent.state.deliverables;
+        const target = targetType === 'html' ? dv.html : (targetType === 'png' ? dv.screenshot : (targetType === 'json' ? dv.json : (dv.pdf ?? dv.html ?? dv.screenshot)));
+        if (!target) {
+          console.log('no export file to open yet (use /export first)');
+        } else {
+          console.log(`opening: ${target}`);
+          const ok = await openFile(target);
+          if (!ok) console.log(`failed to launch viewer for ${target}`);
+        }
+      } else if (cmd.startsWith('/export')) {
+        if (cmd.includes('json')) {
+          console.log(await agent.exportJson());
+        } else {
+          console.log(await agent.exportCurrent());
+        }
       } else if (cmd === '/projects') {
         const list = listProjects();
         console.log(list.length ? list.join('\n') : '(no saved projects)');

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, openSync, closeSync, unlinkSync, statSync } from 'node:fs';
 import { argv, env } from 'node:process';
 import { homedir } from 'node:os';
 import path from 'node:path';
@@ -12,6 +12,7 @@ const PROVIDERS = {
 };
 
 const REGISTRY_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), 'registry.json');
+const LOCK_PATH = REGISTRY_PATH + '.lock';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 function crc32(buf) {
@@ -283,13 +284,48 @@ export function upsertEntry(registry, entry) {
   registry.entries.sort((a, b) => a.provider.localeCompare(b.provider) || a.model.localeCompare(b.model));
 }
 
+export function acquireRegistryLock(maxRetries = 30, retryDelayMs = 100) {
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    try {
+      const fd = openSync(LOCK_PATH, 'wx');
+      closeSync(fd);
+      return true;
+    } catch (e) {
+      if (existsSync(LOCK_PATH)) {
+        try {
+          const stats = statSync(LOCK_PATH);
+          if (Date.now() - stats.mtimeMs > 30000) {
+            unlinkSync(LOCK_PATH);
+            continue;
+          }
+        } catch {}
+      }
+      const delay = retryDelayMs + Math.floor(Math.random() * 50);
+      const start = Date.now();
+      while (Date.now() - start < delay) {}
+    }
+  }
+  return false;
+}
+
+export function releaseRegistryLock() {
+  try {
+    if (existsSync(LOCK_PATH)) unlinkSync(LOCK_PATH);
+  } catch {}
+}
+
 function loadRegistry() {
   if (!existsSync(REGISTRY_PATH)) return { version: 1, entries: [] };
   return JSON.parse(readFileSync(REGISTRY_PATH, 'utf8'));
 }
 
 function saveRegistry(registry) {
-  writeFileSync(REGISTRY_PATH, JSON.stringify(registry, null, 2) + '\n');
+  acquireRegistryLock();
+  try {
+    writeFileSync(REGISTRY_PATH, JSON.stringify(registry, null, 2) + '\n');
+  } finally {
+    releaseRegistryLock();
+  }
 }
 
 async function probeModel({ provider, model, format, key, tier }) {

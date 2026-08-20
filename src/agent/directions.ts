@@ -5,7 +5,7 @@ export interface DirectionBrief {
   brief: string;
 }
 
-export const DIRECTION_BRIEFS: DirectionBrief[] = [
+export const CV_BRIEFS: DirectionBrief[] = [
   {
     id: 'd1',
     name: 'Classic Column',
@@ -28,3 +28,60 @@ export const DIRECTION_BRIEFS: DirectionBrief[] = [
       'An editorial direction: an oversized typographic header (large name, strong role statement), then a single airy column with strong section hierarchy, thin separators and generous whitespace. Lower density: fewer borders, more breathing room, one restrained accent color used sparingly. This direction must feel confident and design-forward.',
   },
 ];
+
+export const COVER_LETTER_BRIEFS: DirectionBrief[] = [
+  {
+    id: 'd1',
+    name: 'Executive Letterhead',
+    traits: { layout: 'formal top letterhead, centered header', density: 'medium', typography: 'refined serif body, small-caps meta', style: 'formal, executive' },
+    brief:
+      'A distinguished formal letterhead: prominent top sender block with centered name and contact rule, followed by recipient address, date, subject line, opening salutation, structured argument paragraphs with subtle first-line indents or paragraph spacing, and a clean formal sign-off. Best for formal corporate, legal, or executive roles.',
+  },
+  {
+    id: 'd2',
+    name: 'Modern Accent',
+    traits: { layout: 'left accent bar, structured callouts', density: 'medium', typography: 'clean geometric sans-serif', style: 'impactful, modern' },
+    brief:
+      'A modern two-tone layout: a subtle left brand margin or colored accent top banner, clear recipient metadata block, concise opening statement, bulleted core value/accomplishment highlights in a tinted callout box, and an enthusiastic closing. Best for tech, startup, and high-impact commercial roles.',
+  },
+  {
+    id: 'd3',
+    name: 'Minimalist Monograph',
+    traits: { layout: 'airy single-column, asymmetric margins', density: 'low', typography: 'display sans title, humanist body', style: 'minimalist, creative' },
+    brief:
+      'A minimalist typographic direction: generous whitespace with asymmetric left margin, refined muted typography, conversational and fluid paragraph flow, subtle sign-off with clear typography hierarchy. Best for creative, product, design, or consulting applications.',
+  },
+];
+
+export const PORTFOLIO_BRIEFS: DirectionBrief[] = [
+  {
+    id: 'd1',
+    name: 'Grid Showcase',
+    traits: { layout: '2-column card grid', density: 'high', typography: 'modern tech sans-serif', style: 'structured, metric-driven' },
+    brief:
+      'A dynamic grid one-pager: compact hero section with name, title, and key impact statement, followed by a 2-column grid of featured project cards (each with role, problem, tech stack badges, and quantitative outcome), ending with a skills & tools ribbon and contact footer.',
+  },
+  {
+    id: 'd2',
+    name: 'Featured Spotlight',
+    traits: { layout: 'hero feature + secondary project list', density: 'medium', typography: 'bold display typography', style: 'story-driven, flagship' },
+    brief:
+      'A flagship showcase layout: large top hero card spotlighting the single most impressive case study with in-depth problem/solution/impact breakdown, followed by a clean secondary list of 2-3 supporting projects and technical capabilities bar.',
+  },
+  {
+    id: 'd3',
+    name: 'Timeline Milestones',
+    traits: { layout: 'vertical timeline with highlight cards', density: 'medium', typography: 'editorial sans-serif with monospace accents', style: 'chronological, portfolio-journey' },
+    brief:
+      'A chronological milestone layout: vertical timeline connecting key career and project achievements, highlighting tech stack, links, metrics, and architecture decisions along the journey, framed with elegant borders and subtle badge styling.',
+  },
+];
+
+export const DIRECTION_BRIEFS: DirectionBrief[] = CV_BRIEFS;
+
+export function getDirectionBriefs(artifactType: string): DirectionBrief[] {
+  const norm = artifactType.toLowerCase().replace(/[_\s]+/g, '-');
+  if (norm.includes('cover') || norm.includes('letter')) return COVER_LETTER_BRIEFS;
+  if (norm.includes('portfolio') || norm.includes('project') || norm.includes('one-pager')) return PORTFOLIO_BRIEFS;
+  return CV_BRIEFS;
+}

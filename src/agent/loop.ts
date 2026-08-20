@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { fill, loadPrompt } from '../prompts.js';
 import { extractHtml, extractJson } from './parse.js';
-import { DIRECTION_BRIEFS } from './directions.js';
+import { getDirectionBriefs } from './directions.js';
 import type { Renderer } from '../render/renderer.js';
 import type { LLMClient, LLMResult, ImageInput } from '../llm/client.js';
 import type { LLMFactory } from '../llm/factory.js';
@@ -11,6 +11,7 @@ import {
   confirmAllDrafts,
   confirmDraftById,
   countDrafts,
+  exportContentJson,
   listDrafts,
   mergeKnown,
   projectDir,
@@ -18,6 +19,7 @@ import {
   setState,
   trackTokens,
   transcriptTail,
+  undoIteration,
   type DesignDirection,
   type DraftItem,
   type ProjectState,
@@ -173,13 +175,14 @@ export class Agent {
     const dirDir = path.join(this.pdir(), 'directions');
     mkdirSync(dirDir, { recursive: true });
     const content = JSON.stringify(this.state.content ?? { sections: [] }, null, 1);
+    const briefs = getDirectionBriefs(this.state.artifactType);
     const results = await Promise.all(
-      DIRECTION_BRIEFS.map((b) => this.createOneDirection(b, content)),
+      briefs.map((b) => this.createOneDirection(b, content)),
     );
     const directions: DesignDirection[] = [];
     for (let i = 0; i < results.length; i++) {
       const r = results[i];
-      const brief = DIRECTION_BRIEFS[i];
+      const brief = briefs[i];
       const htmlPath = path.join(dirDir, `${brief.id}.html`);
       writeFileSync(htmlPath, r.html, 'utf8');
       this.prog(`rendering ${brief.id} (${brief.name})...`);
@@ -308,7 +311,7 @@ export class Agent {
   }
 
   private async critique(d: DesignDirection): Promise<CritiqueResult> {
-    const out = await this.deps.renderer.render(d.htmlPath, d.screenshotPath);
+    const out = await this.deps.renderer.render(d.htmlPath, d.screenshotPath, { overlayBoundaries: true });
     d.renderIssues = out.issues;
     const progIssues = out.issues.length
       ? out.issues.map((i) => `${i.severity}/${i.kind}: ${i.detail}`).join('; ')
@@ -496,16 +499,52 @@ export class Agent {
     const pdfPath = path.join(expDir, `${base}.pdf`);
     const htmlPath = path.join(expDir, `${base}.html`);
     const shotPath = path.join(expDir, `${base}.png`);
+    const jsonPath = path.join(expDir, `${base}.json`);
     await this.deps.renderer.exportPdf(d.htmlPath, pdfPath);
     copyFileSync(d.htmlPath, htmlPath);
     copyFileSync(d.screenshotPath, shotPath);
-    this.state.deliverables = { html: htmlPath, pdf: pdfPath, screenshot: shotPath };
+    exportContentJson(this.state, jsonPath);
+    this.state.deliverables = { html: htmlPath, pdf: pdfPath, screenshot: shotPath, json: jsonPath };
   }
 
   private pathsBlock(): string {
     const dv = this.state.deliverables;
     if (!dv?.pdf) return '(no exports yet — use /export)';
-    return `PDF: ${dv.pdf}\nHTML: ${dv.html}\nScreenshot: ${dv.screenshot}`;
+    return `PDF: ${dv.pdf}\nHTML: ${dv.html}\nScreenshot: ${dv.screenshot}\nJSON: ${dv.json ?? '-'}`;
+  }
+
+  async undo(): Promise<string> {
+    const res = undoIteration(this.state);
+    if (!res.success) {
+      return 'no previous iteration to undo';
+    }
+    const d = this.chosen();
+    if (d) {
+      const out = await this.deps.renderer.render(d.htmlPath, d.screenshotPath);
+      d.renderIssues = out.issues;
+    }
+    return `reverted to round ${res.revertedToRound} (${res.htmlPath ?? 'original'})`;
+  }
+
+  historyReport(): string {
+    if (!this.state.iterations.length) return 'no iterations recorded yet';
+    const lines = this.state.iterations.map((iter) => {
+      const changes = iter.changes.length ? `changes: ${iter.changes.join(', ')}` : 'no structural changes';
+      const remaining = iter.issuesRemaining.length ? `remaining issues: ${iter.issuesRemaining.join('; ')}` : 'all visual issues resolved';
+      return `[Round ${iter.round}] (${iter.trigger})\n  html: ${iter.htmlPath}\n  ${changes}\n  ${remaining}`;
+    });
+    return lines.join('\n\n');
+  }
+
+  async exportJson(): Promise<string> {
+    const expDir = path.join(this.pdir(), 'exports');
+    mkdirSync(expDir, { recursive: true });
+    const base = this.state.artifactType || 'cv';
+    const jsonPath = path.join(expDir, `${base}.json`);
+    exportContentJson(this.state, jsonPath);
+    this.state.deliverables.json = jsonPath;
+    saveProject(this.state);
+    return `exported JSON: ${jsonPath}`;
   }
 
   private strictProvenanceGateReply(summary?: string): string {

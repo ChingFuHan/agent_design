@@ -28,6 +28,17 @@ describe('renderer', () => {
     expect(existsSync(out.screenshotPath)).toBe(true);
   });
 
+  it('detects low contrast and orphan headings', async () => {
+    const out = await renderer.render(fixtures + 'layout-issues.html', path.join(outDir, 'layout-issues.png'), {
+      overlayBoundaries: true,
+    });
+    const kinds = out.issues.map((i) => i.kind);
+    expect(kinds).toContain('low-contrast');
+    expect(kinds).toContain('orphan-heading');
+    expect(out.pageCount).toBeGreaterThanOrEqual(2);
+    expect(existsSync(out.screenshotPath)).toBe(true);
+  });
+
   it('finds no issues on a clean page', async () => {
     const out = await renderer.render(fixtures + 'clean.html', path.join(outDir, 'clean.png'));
     expect(out.issues).toEqual([]);

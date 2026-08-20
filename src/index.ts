@@ -19,7 +19,8 @@ function usage(): string {
   npm start -- new --seed <file> start a new project seeded with a content file
   npm start -- list              list saved projects
   options:
-    --strict                     enable strict provenance mode`;
+    --strict                     enable strict provenance mode
+    --open                       automatically open exported PDF/HTML`;
 }
 
 async function main(): Promise<void> {

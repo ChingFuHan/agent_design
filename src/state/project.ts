@@ -71,7 +71,7 @@ export interface ProjectState {
   chosenDirection: string | null;
   iterations: IterationRecord[];
   tokensUsed: { total: TokenUsage; byPhase: Record<string, TokenUsage> };
-  deliverables: { html?: string; pdf?: string; screenshot?: string };
+  deliverables: { html?: string; pdf?: string; screenshot?: string; json?: string };
   stateLog: { state: WorkflowState; at: string }[];
   strictProvenance?: boolean;
 }
@@ -295,4 +295,53 @@ export function rejectDraftById(content: CvContent | null, id: string): boolean 
     }
   }
   return false;
+}
+
+export function undoIteration(state: ProjectState): { success: boolean; revertedToRound: number; htmlPath?: string } {
+  if (!state.iterations.length || !state.chosenDirection) {
+    return { success: false, revertedToRound: 0 };
+  }
+  const removed = state.iterations.pop();
+  if (!removed) return { success: false, revertedToRound: 0 };
+
+  const chosen = state.designDirections.find((d) => d.id === state.chosenDirection);
+  if (!chosen) return { success: false, revertedToRound: 0 };
+
+  let targetHtmlPath: string;
+  let targetScreenshotPath: string;
+  let revertedRound = 0;
+
+  if (state.iterations.length > 0) {
+    const prev = state.iterations[state.iterations.length - 1];
+    targetHtmlPath = prev.htmlPath;
+    targetScreenshotPath = prev.screenshotPath;
+    revertedRound = prev.round;
+  } else {
+    targetHtmlPath = path.join(projectDir(state.id), 'directions', `${chosen.id}.html`);
+    targetScreenshotPath = path.join(projectDir(state.id), 'directions', `${chosen.id}.png`);
+  }
+
+  if (existsSync(targetHtmlPath)) {
+    const content = readFileSync(targetHtmlPath, 'utf8');
+    writeFileSync(chosen.htmlPath, content, 'utf8');
+    chosen.screenshotPath = targetScreenshotPath;
+  }
+
+  state.updatedAt = new Date().toISOString();
+  saveProject(state);
+  return { success: true, revertedToRound: revertedRound, htmlPath: chosen.htmlPath };
+}
+
+export function exportContentJson(state: ProjectState, targetPath: string): void {
+  mkdirSync(path.dirname(targetPath), { recursive: true });
+  const data = {
+    id: state.id,
+    artifactType: state.artifactType,
+    language: state.language,
+    intent: state.intent,
+    known: state.known,
+    content: state.content,
+    exportedAt: new Date().toISOString(),
+  };
+  writeFileSync(targetPath, JSON.stringify(data, null, 2), 'utf8');
 }

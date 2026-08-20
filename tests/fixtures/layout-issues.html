@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>layout issues fixture</title>
+<style>
+@page { size: A4; margin: 0 }
+body { margin: 0; width: 210mm; font-family: sans-serif; background: #ffffff }
+.spacer { height: 1080px; background: #fafafa; padding: 20px }
+h2 { font-size: 14pt; margin: 0 0 10px 0; color: #111111 }
+.low-contrast { color: #d0d0d0; font-size: 10pt }
+.next-page-content { height: 200px; padding: 20px; background: #f0f0f0 }
+</style>
+</head>
+<body>
+<div class="spacer">
+  <h1>Page 1 Content</h1>
+  <p class="low-contrast">Very light gray text that fails WCAG AA contrast against white.</p>
+  <div style="height: 960px;"></div>
+  <h2>Orphaned Heading at Bottom</h2>
+</div>
+<div class="next-page-content">
+  <p>Content pushed to page 2.</p>
+</div>
+</body>
+</html>

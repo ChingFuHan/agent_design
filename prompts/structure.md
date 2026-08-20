@@ -33,7 +33,11 @@ Respond with EXACTLY ONE fenced ```json block:
 Rules:
 - NEVER fabricate facts. Every field value must trace to user-provided text.
 - You MAY polish the user's wording (mark source "agent-polished") and you MAY draft a summary strictly derived from their facts (mark source "agent-draft").
-- Typical CV sections: summary, experience, education, skills, projects, certifications, languages. Include only sections supported by the known facts; omit the rest gracefully.
-- Use natural field keys ("role", "company", "period", "degree", "school", "text").
-- proceed=false ONLY if something critical is missing (e.g. no name AND no experience at all). Then reply asks exactly ONE question.
+- Typical sections by artifact:
+  * CV / Resume (cv): summary, experience, education, skills, projects, certifications, languages.
+  * Cover Letter (cover-letter): header, recipient, opening, body, call_to_action, sign_off.
+  * Portfolio One-Pager (portfolio): hero, featured_projects, skills, impact_metrics, contact.
+  Include only sections supported by the known facts; omit the rest gracefully.
+- Use natural field keys ("role", "company", "period", "degree", "school", "project", "problem", "solution", "outcome", "text").
+- proceed=false ONLY if something critical is missing (e.g. no name AND no experience/content at all). Then reply asks exactly ONE question.
 - proceed=true otherwise; reply presents the structure in 2-4 lines.
